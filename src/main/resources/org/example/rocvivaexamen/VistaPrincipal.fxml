@@ -12,7 +12,7 @@
 
 <BorderPane styleClass="raiz" prefHeight="560.0" prefWidth="1050.0"
             xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="cl.duoc.rocviva.controller.PrincipalController">
+            fx:controller="org.example.rocvivaexamen.controller.PrincipalController">
     <top>
         <VBox spacing="10.0">
             <padding>
