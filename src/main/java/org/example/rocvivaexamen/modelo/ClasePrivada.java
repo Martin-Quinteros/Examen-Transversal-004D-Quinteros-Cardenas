@@ -5,6 +5,6 @@ public class ClasePrivada extends Clase{
     public static final int MAX_INSCRITOS = 12;
     private static final double RECARGO_AVANZADO = 0.10;
 
-    private NivelClase nivel;
-    private int inscritos;
+    private String cliente;
+    private LugarClase lugar;
 }
