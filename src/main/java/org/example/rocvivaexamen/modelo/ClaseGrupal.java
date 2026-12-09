@@ -1,5 +1,6 @@
 package org.example.rocvivaexamen.modelo;
 
+import org.example.rocvivaexamen.excepcion.DatosInvalidosException;
 import org.example.rocvivaexamen.excepcion.PersistenciaException;
 
 import java.time.LocalDate;
@@ -22,9 +23,9 @@ public class ClaseGrupal extends Clase{
                 return inscritos;
         }
 
-        private void setInscritos(int inscritos) throws PersistenciaException {
+        private void setInscritos(int inscritos) {
                 if (inscritos < 0 || inscritos > MAX_INSCRITOS) {
-                        throw new PersistenciaException("Los inscritos deben estar entre 0 y " + MAX_INSCRITOS + ".");
+                        throw new DatosInvalidosException("Los inscritos deben estar entre 0 y " + MAX_INSCRITOS + ".");
                 }
                 this.inscritos = inscritos;
         }
@@ -33,9 +34,9 @@ public class ClaseGrupal extends Clase{
                 return nivel;
         }
 
-        private void setNivel(NivelClase nivel) throws PersistenciaException {
+        private void setNivel(NivelClase nivel) {
                 if (nivel == null) {
-                        throw new PersistenciaException("Debe indicar el nivel de la clase grupal.");
+                        throw new DatosInvalidosException("Debe indicar el nivel de la clase grupal.");
                 }
                 this.nivel = nivel;
         }

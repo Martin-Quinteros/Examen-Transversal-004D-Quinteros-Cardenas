@@ -5,14 +5,22 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import org.example.rocvivaexamen.excepcion.PersistenciaException;
+import org.example.rocvivaexamen.excepcion.ReglaNegocioException;
 import org.example.rocvivaexamen.modelo.Clase;
+import org.example.rocvivaexamen.modelo.Instructor;
 import org.example.rocvivaexamen.repositorio.ClaseRepository;
 
+import java.io.IOException;
 import java.text.NumberFormat;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.Locale;
 
 public class PrincipalController {
@@ -65,5 +73,96 @@ public class PrincipalController {
                 || clase.getNombre().toLowerCase().contains(filtro)
                 || clase.getTipo().toLowerCase().contains(filtro)
                 || clase.getInstructor().getNombre().toLowerCase().contains(filtro);
+    }
+
+    public void setRepository(ClaseRepository repository) {
+        this.repository = repository;
+        cargarClases();
+    }
+
+    private void cargarClases() {
+    }
+
+    @FXML
+    private void onNueva() {
+        abrirFormulario(null);
+    }
+
+    @FXML
+    private void onEditar() {
+        Clase seleccionada = obtenerSeleccion();
+        if (seleccionada != null) {
+            abrirFormulario(seleccionada);
+        }
+    }
+
+    private Clase obtenerSeleccion() {
+    }
+
+    @FXML
+    private void onEliminar() {
+        Clase seleccionada = obtenerSeleccion();
+        if (seleccionada == null) {
+            return;
+        }
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION,
+                "¿Eliminar la clase " + seleccionada.getCodigo() + "?", ButtonType.OK, ButtonType.CANCEL);
+        confirmacion.setHeaderText(null);
+        if (confirmacion.showAndWait().filter(boton -> boton == ButtonType.OK).isPresent()) {
+            try {
+                repository.eliminar(seleccionada.getCodigo());
+            } catch (PersistenciaException e) {
+                mostrarAlerta(Alert.AlertType.ERROR, e.getMessage());
+            }
+            cargarClases();
+        }
+    }
+
+    private void mostrarAlerta(Alert.AlertType alertType, String message) {
+    }
+
+    @FXML
+    private void onAvanzarEstado() {
+        Clase seleccionada = obtenerSeleccion();
+        if (seleccionada == null) {
+            return;
+        }
+        try {
+            repository.avanzarEstado(seleccionada);
+        } catch (ReglaNegocioException e) {
+            mostrarAlerta(Alert.AlertType.WARNING, e.getMessage());
+        } catch (PersistenciaException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, e.getMessage());
+        }
+        cargarClases();
+    }
+
+    private void abrirFormulario(Clase clase) {
+        try {
+            List<Instructor> instructores = repository.listarInstructores();
+
+            FXMLLoader cargador = new FXMLLoader(getClass().getResource("/view/formulario.fxml"));
+            Parent raiz = cargador.load();
+            FormularioController formulario = cargador.getController();
+            formulario.inicializarDatos(repository, instructores, clase);
+
+            Scene escena = new Scene(raiz);
+            escena.getStylesheets().add(getClass().getResource("/css/estilos.css").toExternalForm());
+            Stage ventana = new Stage();
+            ventana.initModality(Modality.APPLICATION_MODAL);
+            ventana.initOwner(tablaClases.getScene().getWindow());
+            ventana.setTitle(clase == null ? "Nueva clase" : "Editar clase");
+            ventana.setScene(escena);
+            ventana.showAndWait();
+
+            // Datos devueltos por el formulario
+            if (formulario.getResultado() != null) {
+                cargarClases();
+            }
+        } catch (IOException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "No se pudo abrir el formulario: " + e.getMessage());
+        } catch (PersistenciaException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, e.getMessage());
+        }
     }
 }

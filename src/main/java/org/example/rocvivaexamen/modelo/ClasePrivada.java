@@ -1,5 +1,6 @@
 package org.example.rocvivaexamen.modelo;
 
+import org.example.rocvivaexamen.excepcion.DatosInvalidosException;
 import org.example.rocvivaexamen.excepcion.PersistenciaException;
 
 import java.time.LocalDate;
@@ -24,16 +25,16 @@ public class ClasePrivada extends Clase{
         return lugar;
     }
 
-    private void setLugar(LugarClase lugar) throws PersistenciaException {
+    private void setLugar(LugarClase lugar) {
         if (cliente == null || cliente.isBlank()) {
-            throw new PersistenciaException("El nombre del cliente no puede estar vacío.");
+            throw new DatosInvalidosException("El nombre del cliente no puede estar vacío.");
         }
         this.cliente = cliente;
     }
 
-    private void setCliente(String cliente) throws PersistenciaException {
+    private void setCliente(String cliente) {
         if (cliente == null || cliente.isBlank()) {
-            throw new PersistenciaException("El nombre del cliente no puede estar vacío.");
+            throw new DatosInvalidosException("El nombre del cliente no puede estar vacío.");
         }
         this.cliente = cliente;
     }

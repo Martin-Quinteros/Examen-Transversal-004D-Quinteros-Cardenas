@@ -3,6 +3,7 @@ package org.example.rocvivaexamen.repositorio;
 import org.example.rocvivaexamen.dao.ClaseDAO;
 import org.example.rocvivaexamen.dao.InstructorDAO;
 import org.example.rocvivaexamen.excepcion.PersistenciaException;
+import org.example.rocvivaexamen.excepcion.ReglaNegocioException;
 import org.example.rocvivaexamen.modelo.Clase;
 import org.example.rocvivaexamen.modelo.Instructor;
 
@@ -25,17 +26,17 @@ public class ClaseRepository {
         return instructorDAO.listar();
     }
 
-    public void agregar(Clase clase) throws PersistenciaException {
+    public void agregar(Clase clase) throws PersistenciaException, ReglaNegocioException {
         if (claseDAO.buscarPorCodigo(clase.getCodigo()) != null) {
-            throw new PersistenciaException("Ya existe una clase con el código " + clase.getCodigo() + ".");
+            throw new ReglaNegocioException("Ya existe una clase con el código " + clase.getCodigo() + ".");
         }
         validarCupoInstructor(clase);
         claseDAO.insertar(clase);
     }
 
-    public void actualizar(Clase clase) throws PersistenciaException {
+    public void actualizar(Clase clase) throws ReglaNegocioException, PersistenciaException{
         if (claseDAO.buscarPorCodigo(clase.getCodigo()) == null) {
-            throw new PersistenciaException("La clase " + clase.getCodigo() + " no existe.");
+            throw new ReglaNegocioException("La clase " + clase.getCodigo() + " no existe.");
         }
         validarCupoInstructor(clase);
         claseDAO.actualizar(clase);
@@ -47,10 +48,10 @@ public class ClaseRepository {
         clase.cambiarEstado();
         actualizar(clase);
     }
-    private void validarCupoInstructor(Clase clase) throws PersistenciaException {
+    private void validarCupoInstructor(Clase clase) throws PersistenciaException, ReglaNegocioException {
         Instructor instructor = instructorDAO.buscarPorRut(clase.getInstructor().getRut());
         if (instructor == null) {
-            throw new PersistenciaException("El instructor seleccionado no existe.");
+            throw new ReglaNegocioException("El instructor seleccionado no existe.");
         }
         for (Clase existente : claseDAO.listarPorInstructor(instructor.getRut())) {
             instructor.asignarClase(existente);
