@@ -58,4 +58,8 @@ public class ClasePrivada extends Clase{
     public String getDetalle() {
         return "";
     }
+
+    public String getCliente() {
+        return cliente;
+    }
 }

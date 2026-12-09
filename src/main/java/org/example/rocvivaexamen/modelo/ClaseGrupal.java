@@ -13,13 +13,14 @@ public class ClaseGrupal extends Clase{
         private NivelClase nivel;
         private int inscritos;
 
-        public ClaseGrupal(String codigo, String nombre, LocalDate fecha, int duracionMinutos, EstadoClase estado, Instructor instructor) throws PersistenciaException {
+        public ClaseGrupal(String codigo, String nombre, LocalDate fecha, int duracionMinutos,
+                           EstadoClase estado, Instructor instructor, NivelClase nivel, int inscritos){
                 super(codigo, nombre, fecha, duracionMinutos, estado, instructor);
                 setNivel(nivel);
                 setInscritos(inscritos);
         }
 
-        private int getInscritos() {
+        public int getInscritos() {
                 return inscritos;
         }
 

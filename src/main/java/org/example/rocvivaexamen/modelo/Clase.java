@@ -1,5 +1,8 @@
 package org.example.rocvivaexamen.modelo;
 
+import org.example.rocvivaexamen.excepcion.DatosInvalidosException;
+import org.example.rocvivaexamen.excepcion.ReglaNegocioException;
+
 import java.time.LocalDate;
 
 public abstract class Clase {
@@ -72,7 +75,23 @@ public abstract class Clase {
         this.instructor = instructor;
     }
 
-    public void cambiarEstado() {
+    public void cambiarEstado(EstadoClase nuevo) {
+        if (nuevo == null) {
+            throw new DatosInvalidosException("Debe indicar el estado de la clase.");
+        }
+        if (nuevo == estado) {
+            return;
+        }
+        boolean cancelacionValida = nuevo == EstadoClase.CANCELADA && estaActiva();
+        boolean avanceValido = nuevo == estado.siguiente();
+        if (!cancelacionValida && !avanceValido) {
+            throw new ReglaNegocioException("No se puede cambiar el estado de " + estado + " a " + nuevo + ".");
+        }
+        estado = nuevo;
+    }
+
+    private boolean estaActiva() {
+        return estado.esActivo();
     }
 
     public abstract String getTipo();
