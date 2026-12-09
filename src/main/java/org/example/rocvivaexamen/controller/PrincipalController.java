@@ -81,6 +81,11 @@ public class PrincipalController {
     }
 
     private void cargarClases() {
+        try {
+            clases.setAll(repository.listarClases());
+        } catch (PersistenciaException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, e.getMessage());
+        }
     }
 
     @FXML
@@ -123,7 +128,10 @@ public class PrincipalController {
         }
     }
 
-    private void mostrarAlerta(Alert.AlertType alertType, String message) {
+    private void mostrarAlerta(Alert.AlertType tipo, String mensaje) {
+            Alert alerta = new Alert(tipo, mensaje, ButtonType.OK);
+            alerta.setHeaderText(null);
+            alerta.showAndWait();
     }
 
     @FXML
