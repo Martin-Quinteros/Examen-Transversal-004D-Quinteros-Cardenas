@@ -14,4 +14,19 @@ public class ClaseGrupal extends Clase{
                 super(codigo, nombre, fecha, duracionMinutos, estado, instructor);
         }
 
+        @Override
+        public String getTipo() {
+                return "Grupal";
+        }
+
+        @Override
+        public double calcularPrecio() {
+                return 0;
+        }
+
+        @Override
+        public String getDetalle() {
+                return "";
+        }
+
 }

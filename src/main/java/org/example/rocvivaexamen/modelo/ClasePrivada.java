@@ -1,16 +1,51 @@
 package org.example.rocvivaexamen.modelo;
 
+import org.example.rocvivaexamen.excepcion.PersistenciaException;
+
 import java.time.LocalDate;
 
 public class ClasePrivada extends Clase{
-    public static final double PRECIO_BASE = 8000;
-    public static final int MAX_INSCRITOS = 12;
-    private static final double RECARGO_AVANZADO = 0.10;
+    public static final double TARIFA_HORA = 25000;
+    public static final double TRASLADO_ROCA = 5000;
+
+    public static final int CAPACIDAD = 2;
 
     private String cliente;
     private LugarClase lugar;
 
-    public ClasePrivada(String codigo, String nombre, LocalDate fecha, int duracionMinutos, EstadoClase estado, Instructor instructor) {
+    public ClasePrivada(String codigo, String nombre, LocalDate fecha, int duracionMinutos,
+                        EstadoClase estado, Instructor instructor, String cliente, LugarClase lugar) throws PersistenciaException {
         super(codigo, nombre, fecha, duracionMinutos, estado, instructor);
+        setCliente(cliente);
+        setLugar(lugar);
+    }
+
+    private void setLugar(LugarClase lugar) throws PersistenciaException {
+        if (cliente == null || cliente.isBlank()) {
+            throw new PersistenciaException("El nombre del cliente no puede estar vacío.");
+        }
+        this.cliente = cliente;
+    }
+
+    private void setCliente(String cliente) {
+    }
+
+    @Override
+    public String getTipo() {
+        return "Privada";
+    }
+
+    @Override
+    public double calcularPrecio() {
+        double total = TARIFA_HORA * (getDuracionMinutos() / 60.0);
+        if (lugar == LugarClase.ROCA_EXTERIOR) {
+            total += TRASLADO_ROCA;
+        }
+        return total;
+    }
+
+    @Override
+    public String getDetalle() {
+        return "";
     }
 }

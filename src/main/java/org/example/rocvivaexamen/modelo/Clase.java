@@ -74,4 +74,10 @@ public abstract class Clase {
 
     public void cambiarEstado() {
     }
+
+    public abstract String getTipo();
+
+    public abstract double calcularPrecio();
+
+    public abstract String getDetalle();
 }
