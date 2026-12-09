@@ -97,6 +97,11 @@ public class PrincipalController {
     }
 
     private Clase obtenerSeleccion() {
+        Clase seleccionada = tablaClases.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            mostrarAlerta(Alert.AlertType.INFORMATION, "Seleccione una clase de la tabla.");
+        }
+        return seleccionada;
     }
 
     @FXML

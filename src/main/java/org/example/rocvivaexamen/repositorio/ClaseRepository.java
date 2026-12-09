@@ -45,7 +45,7 @@ public class ClaseRepository {
         claseDAO.eliminar(codigo);
     }
     public void avanzarEstado(Clase clase) throws PersistenciaException, ReglaNegocioException {
-        clase.cambiarEstado();
+        clase.cambiarEstado(clase.getEstado().siguiente());
         actualizar(clase);
     }
     private void validarCupoInstructor(Clase clase) throws PersistenciaException, ReglaNegocioException {
