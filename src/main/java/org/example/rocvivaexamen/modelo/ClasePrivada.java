@@ -1,7 +1,6 @@
 package org.example.rocvivaexamen.modelo;
 
 import org.example.rocvivaexamen.excepcion.DatosInvalidosException;
-import org.example.rocvivaexamen.excepcion.PersistenciaException;
 
 import java.time.LocalDate;
 
@@ -15,7 +14,7 @@ public class ClasePrivada extends Clase{
     private LugarClase lugar;
 
     public ClasePrivada(String codigo, String nombre, LocalDate fecha, int duracionMinutos,
-                        EstadoClase estado, Instructor instructor, String cliente, LugarClase lugar) throws PersistenciaException {
+                        EstadoClase estado, Instructor instructor, String cliente, LugarClase lugar){
         super(codigo, nombre, fecha, duracionMinutos, estado, instructor);
         setCliente(cliente);
         setLugar(lugar);
@@ -26,10 +25,10 @@ public class ClasePrivada extends Clase{
     }
 
     private void setLugar(LugarClase lugar) {
-        if (cliente == null || cliente.isBlank()) {
-            throw new DatosInvalidosException("El nombre del cliente no puede estar vacío.");
+        if (lugar == null) {
+            throw new DatosInvalidosException("Debe indicar el lugar de la clase privada.");
         }
-        this.cliente = cliente;
+        this.lugar = lugar;
     }
 
     private void setCliente(String cliente) {
@@ -56,7 +55,7 @@ public class ClasePrivada extends Clase{
 
     @Override
     public String getDetalle() {
-        return "";
+        return "Cliente" + cliente + " - " + lugar;
     }
 
     public String getCliente() {

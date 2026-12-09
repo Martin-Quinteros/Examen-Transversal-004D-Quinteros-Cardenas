@@ -1,7 +1,6 @@
 package org.example.rocvivaexamen.modelo;
 
 import org.example.rocvivaexamen.excepcion.DatosInvalidosException;
-import org.example.rocvivaexamen.excepcion.PersistenciaException;
 
 import java.time.LocalDate;
 
