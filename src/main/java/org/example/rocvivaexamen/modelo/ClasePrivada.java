@@ -20,6 +20,10 @@ public class ClasePrivada extends Clase{
         setLugar(lugar);
     }
 
+    public LugarClase getLugar() {
+        return lugar;
+    }
+
     private void setLugar(LugarClase lugar) throws PersistenciaException {
         if (cliente == null || cliente.isBlank()) {
             throw new PersistenciaException("El nombre del cliente no puede estar vacío.");
@@ -27,7 +31,11 @@ public class ClasePrivada extends Clase{
         this.cliente = cliente;
     }
 
-    private void setCliente(String cliente) {
+    private void setCliente(String cliente) throws PersistenciaException {
+        if (cliente == null || cliente.isBlank()) {
+            throw new PersistenciaException("El nombre del cliente no puede estar vacío.");
+        }
+        this.cliente = cliente;
     }
 
     @Override
@@ -43,6 +51,7 @@ public class ClasePrivada extends Clase{
         }
         return total;
     }
+
 
     @Override
     public String getDetalle() {

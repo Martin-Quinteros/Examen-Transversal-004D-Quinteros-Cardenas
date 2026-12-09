@@ -65,5 +65,6 @@ public class Instructor {
     }
 
     public void quitarClase(String codigo) {
+
     }
 }

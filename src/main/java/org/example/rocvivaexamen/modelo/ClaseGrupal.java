@@ -1,5 +1,7 @@
 package org.example.rocvivaexamen.modelo;
 
+import org.example.rocvivaexamen.excepcion.PersistenciaException;
+
 import java.time.LocalDate;
 
 public class ClaseGrupal extends Clase{
@@ -10,8 +12,32 @@ public class ClaseGrupal extends Clase{
         private NivelClase nivel;
         private int inscritos;
 
-        public ClaseGrupal(String codigo, String nombre, LocalDate fecha, int duracionMinutos, EstadoClase estado, Instructor instructor) {
+        public ClaseGrupal(String codigo, String nombre, LocalDate fecha, int duracionMinutos, EstadoClase estado, Instructor instructor) throws PersistenciaException {
                 super(codigo, nombre, fecha, duracionMinutos, estado, instructor);
+                setNivel(nivel);
+                setInscritos(inscritos);
+        }
+
+        private int getInscritos() {
+                return inscritos;
+        }
+
+        private void setInscritos(int inscritos) throws PersistenciaException {
+                if (inscritos < 0 || inscritos > MAX_INSCRITOS) {
+                        throw new PersistenciaException("Los inscritos deben estar entre 0 y " + MAX_INSCRITOS + ".");
+                }
+                this.inscritos = inscritos;
+        }
+
+        public NivelClase getNivel() {
+                return nivel;
+        }
+
+        private void setNivel(NivelClase nivel) throws PersistenciaException {
+                if (nivel == null) {
+                        throw new PersistenciaException("Debe indicar el nivel de la clase grupal.");
+                }
+                this.nivel = nivel;
         }
 
         @Override
@@ -21,7 +47,11 @@ public class ClaseGrupal extends Clase{
 
         @Override
         public double calcularPrecio() {
-                return 0;
+                double total = PRECIO_BASE * inscritos;
+                if (nivel == NivelClase.AVANZADO) {
+                        total += total * RECARGO_AVANZADO;
+                }
+                return total;
         }
 
         @Override
