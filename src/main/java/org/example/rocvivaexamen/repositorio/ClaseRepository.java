@@ -24,4 +24,38 @@ public class ClaseRepository {
     public List<Instructor> listarInstructores() throws PersistenciaException {
         return instructorDAO.listar();
     }
+
+    public void agregar(Clase clase) throws PersistenciaException {
+        if (claseDAO.buscarPorCodigo(clase.getCodigo()) != null) {
+            throw new PersistenciaException("Ya existe una clase con el código " + clase.getCodigo() + ".");
+        }
+        validarCupoInstructor(clase);
+        claseDAO.insertar(clase);
+    }
+
+    public void actualizar(Clase clase) throws PersistenciaException {
+        if (claseDAO.buscarPorCodigo(clase.getCodigo()) == null) {
+            throw new PersistenciaException("La clase " + clase.getCodigo() + " no existe.");
+        }
+        validarCupoInstructor(clase);
+        claseDAO.actualizar(clase);
+    }
+    public void eliminar(String codigo) throws PersistenciaException {
+        claseDAO.eliminar(codigo);
+    }
+    public void avanzarEstado(Clase clase) throws PersistenciaException {
+        clase.cambiarEstado();
+        actualizar(clase);
+    }
+    private void validarCupoInstructor(Clase clase) throws PersistenciaException {
+        Instructor instructor = instructorDAO.buscarPorRut(clase.getInstructor().getRut());
+        if (instructor == null) {
+            throw new PersistenciaException("El instructor seleccionado no existe.");
+        }
+        for (Clase existente : claseDAO.listarPorInstructor(instructor.getRut())) {
+            instructor.asignarClase(existente);
+        }
+        instructor.quitarClase(clase.getCodigo());
+        instructor.asignarClase(clase);
+    }
 }

@@ -1,5 +1,7 @@
 package org.example.rocvivaexamen.modelo;
 
+import java.time.LocalDate;
+
 public class ClaseGrupal extends Clase{
         public static final double PRECIO_BASE = 8000;
         public static final int MAX_INSCRITOS = 12;
@@ -8,4 +10,8 @@ public class ClaseGrupal extends Clase{
         private NivelClase nivel;
         private int inscritos;
 
-    }
+        public ClaseGrupal(String codigo, String nombre, LocalDate fecha, int duracionMinutos, EstadoClase estado, Instructor instructor) {
+                super(codigo, nombre, fecha, duracionMinutos, estado, instructor);
+        }
+
+}
