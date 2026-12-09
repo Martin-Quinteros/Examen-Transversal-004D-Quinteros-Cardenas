@@ -1,5 +1,7 @@
 package org.example.rocvivaexamen.modelo;
 
+import org.example.rocvivaexamen.excepcion.ReglaNegocioException;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -62,9 +64,29 @@ public class Instructor {
     }
 
     public void asignarClase(Clase existente) {
+        if (existente.getEstado().esActivo() && contarActivas() >= MAX_CLASES_ACTIVAS) {
+            throw new ReglaNegocioException("El instructor " + nombre + " ya tiene "
+                    + MAX_CLASES_ACTIVAS + " clases activas.");
+        }
+        clases.add(existente);
+    }
+
+    private int contarActivas() {
+        int total = 0;
+        for (Clase c : clases) {
+            if (c.getEstado().esActivo()) {
+                total++;
+            }
+        }
+        return total;
     }
 
     public void quitarClase(String codigo) {
+        clases.removeIf(c -> c.getCodigo().equals(codigo));
+    }
 
+    @Override
+    public String toString() {
+        return nombre;
     }
 }

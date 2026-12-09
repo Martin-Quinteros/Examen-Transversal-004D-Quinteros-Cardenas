@@ -32,7 +32,10 @@ public abstract class Clase {
     }
 
     public void setCodigo(String codigo) {
-        this.codigo = codigo;
+        if (nombre == null || nombre.isBlank()) {
+            throw new DatosInvalidosException("El nombre de la clase no puede estar vacío.");
+        }
+        this.nombre = nombre;
     }
 
     public String getNombre() {
@@ -40,6 +43,9 @@ public abstract class Clase {
     }
 
     public void setNombre(String nombre) {
+        if (nombre == null || nombre.isBlank()) {
+            throw new DatosInvalidosException("El nombre de la clase no puede estar vacío.");
+        }
         this.nombre = nombre;
     }
 
@@ -48,7 +54,11 @@ public abstract class Clase {
     }
 
     public void setFecha(LocalDate fecha) {
+        if (fecha == null) {
+            throw new DatosInvalidosException("La fecha de la clase es obligatoria.");
+        }
         this.fecha = fecha;
+
     }
 
     public int getDuracionMinutos() {
@@ -56,6 +66,10 @@ public abstract class Clase {
     }
 
     public void setDuracionMinutos(int duracionMinutos) {
+        if (duracionMinutos < DURACION_MIN || duracionMinutos > DURACION_MAX) {
+            throw new DatosInvalidosException("La duración debe estar entre " + DURACION_MIN
+                    + " y " + DURACION_MAX + " minutos.");
+        }
         this.duracionMinutos = duracionMinutos;
     }
 
@@ -64,6 +78,9 @@ public abstract class Clase {
     }
 
     public void setEstado(EstadoClase estado) {
+        if (estado == null) {
+            throw new DatosInvalidosException("Debe indicar el estado de la clase.");
+        }
         this.estado = estado;
     }
 
@@ -72,6 +89,9 @@ public abstract class Clase {
     }
 
     public void setInstructor(Instructor instructor) {
+        if (instructor == null) {
+            throw new DatosInvalidosException("Debe asignar un instructor a la clase.");
+        }
         this.instructor = instructor;
     }
 

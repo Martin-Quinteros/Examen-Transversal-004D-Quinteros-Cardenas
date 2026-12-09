@@ -5,6 +5,7 @@ import org.example.rocvivaexamen.dao.InstructorDAO;
 import org.example.rocvivaexamen.excepcion.PersistenciaException;
 import org.example.rocvivaexamen.excepcion.ReglaNegocioException;
 import org.example.rocvivaexamen.modelo.Clase;
+import org.example.rocvivaexamen.modelo.EstadoClase;
 import org.example.rocvivaexamen.modelo.Instructor;
 
 import java.util.List;
@@ -45,7 +46,12 @@ public class ClaseRepository {
         claseDAO.eliminar(codigo);
     }
     public void avanzarEstado(Clase clase) throws PersistenciaException, ReglaNegocioException {
-        clase.cambiarEstado(clase.getEstado().siguiente());
+        EstadoClase siguiente = clase.getEstado().siguiente();
+        if (siguiente == null) {
+            throw new ReglaNegocioException("La clase " + clase.getCodigo()
+                    + " está " + clase.getEstado() + " y no puede avanzar de estado.");
+        }
+        clase.cambiarEstado(siguiente);
         actualizar(clase);
     }
     private void validarCupoInstructor(Clase clase) throws PersistenciaException, ReglaNegocioException {
