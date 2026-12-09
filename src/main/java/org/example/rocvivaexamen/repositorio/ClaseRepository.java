@@ -2,6 +2,8 @@ package org.example.rocvivaexamen.repositorio;
 
 import org.example.rocvivaexamen.dao.ClaseDAO;
 import org.example.rocvivaexamen.dao.InstructorDAO;
+import org.example.rocvivaexamen.excepcion.PersistenciaException;
+import org.example.rocvivaexamen.modelo.Clase;
 
 import java.util.List;
 
@@ -12,5 +14,9 @@ public class ClaseRepository {
     public ClaseRepository(ClaseDAO claseDAO, InstructorDAO instructorDAO) {
         this.claseDAO = claseDAO;
         this.instructorDAO = instructorDAO;
+    }
+
+    public List<Clase> listarClases() throws PersistenciaException {
+        return claseDAO.listar();
     }
 }
